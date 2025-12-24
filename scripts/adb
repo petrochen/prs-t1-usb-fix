@@ -1,0 +1,10 @@
+#!/system/bin/sh
+SD=/mnt/extsd/tools
+echo "Starting ADB..."
+busybox killall adbd 2>/dev/null
+busybox cp $SD/adbd /data/local/tmp/adbd
+chmod 755 /data/local/tmp/adbd
+/data/local/tmp/adbd &
+sleep 1
+ps | busybox grep adbd
+echo "Done! Reconnect USB cable."
